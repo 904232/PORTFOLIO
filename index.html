@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Karthiga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .float-word {
+      position: absolute;
+      font-weight: bold;
+      opacity: 0.15;
+      font-size: 2rem;
+      color: #00ffff;
+      animation: move 12s linear infinite;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    }
+    @keyframes move {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0.1; }
+    }
+    @keyframes float1 { 0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0)}50%{transform:translateY(20px)} }
+    .blob { filter: blur(40px); opacity: 0.8; mix-blend-mode: screen; will-change: transform; }
+    .typing-caret { border-right: .14em solid rgba(255,255,255,.9); animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { border-color: transparent } }
+    .section { display: none; }
+    .active { display: block; }
+  </style>
+</head>
+
+<body class="antialiased bg-slate-900 text-slate-100 overflow-hidden">
+
+  <!-- FLOATING SKILL WORDS -->
+  <div id="floating-skills" class="fixed inset-0 -z-10 overflow-hidden"></div>
+
+  <!-- FLOATING BLOBS -->
+  <div aria-hidden="true" class="fixed inset-0 -z-20 overflow-hidden">
+    <div class="absolute -left-32 -top-16 w-96 h-96 rounded-full bg-indigo-500 blob animate-[float1_8s_ease-in-out_infinite]"></div>
+    <div class="absolute right-[-6rem] top-20 w-80 h-80 rounded-full bg-sky-500 blob animate-[float2_10s_ease-in-out_infinite]"></div>
+    <div class="absolute left-10 bottom-[-6rem] w-72 h-72 rounded-full bg-emerald-500 blob animate-[float1_9s_ease-in-out_infinite]"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="max-w-5xl mx-auto px-6 py-8 relative z-10 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-sky-300 flex items-center justify-center text-slate-900 font-bold">KS</div>
+      <div>
+        <h1 class="text-xl font-semibold">Karthiga — ECE</h1>
+        <p class="text-sm text-slate-300">C · Python · HTML · Flask</p>
+      </div>
+    </div>
+    <nav class="flex gap-6 text-slate-300">
+      <button onclick="showSection('home')" class="hover:text-white">Home</button>
+      <button onclick="showSection('about')" class="hover:text-white">About</button>
+      <button onclick="showSection('projects')" class="hover:text-white">Projects</button>
+      <button onclick="showSection('skills')" class="hover:text-white">Skills</button>
+      <button onclick="showSection('contact')" class="hover:text-white">Contact</button>
+    </nav>
+    <a href="Karthiga_Resume.pdf" target="_blank" class="ml-4 inline-block rounded-full bg-white text-slate-900 px-4 py-2 text-sm font-medium shadow hover:scale-105 transition">View Resume</a>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="section active max-w-5xl mx-auto px-6 py-12 relative z-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="uppercase text-sm text-indigo-300 font-medium mb-3">Hello — I'm</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight"><span id="typed" class="typing-caret"></span></h2>
+        <p class="mt-6 text-slate-300 max-w-xl"><span id="about-me" class="typing-caret"></span></p>
+        <div class="mt-8 flex gap-4">
+          <button onclick="showSection('projects')" class="rounded-lg bg-indigo-600 px-5 py-2 font-medium shadow hover:opacity-90 transition">View Projects</button>
+          <button onclick="showSection('contact')" class="rounded-lg border border-slate-600 px-5 py-2 text-slate-200 hover:bg-slate-800 transition">Contact Me</button>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3 text-sm">
+          <div class="bg-slate-800 px-3 py-2 rounded-md">Marakkanam, Villupuram</div>
+          <div class="bg-slate-800 px-3 py-2 rounded-md">(+91) 90423 29958</div>
+          <div class="bg-slate-800 px-3 py-2 rounded-md">vinokarthiga082003@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section max-w-4xl mx-auto px-6 py-10 relative z-10">
+    <div class="bg-slate-800/70 rounded-2xl p-8 shadow-lg">
+      <h3 class="text-2xl font-bold mb-4">About Me</h3>
+      <p class="text-slate-300 leading-relaxed">
+        I’m an Electronics and Communication Engineering student passionate about designing and developing embedded systems and web applications.
+        My goal is to merge both hardware and software skills to create impactful solutions.
+      </p>
+      <button onclick="showSection('home')" class="mt-6 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded">← Back</button>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="section max-w-4xl mx-auto px-6 py-10 relative z-10">
+    <div class="bg-slate-800/70 rounded-2xl p-8 shadow-lg">
+      <h3 class="text-2xl font-bold mb-4">Projects</h3>
+      <ul class="space-y-3 text-slate-300">
+        <li>• Mini Online Quiz Application — Flask + HTML + CSS</li>
+        <li>• LoRa Mesh Voice and Text Communication System — Heltec WiFi LoRa 32</li>
+        <li>• Portfolio Website — Tailwind CSS + Animated Background</li>
+      </ul>
+      <button onclick="showSection('home')" class="mt-6 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded">← Back</button>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section max-w-4xl mx-auto px-6 py-10 relative z-10">
+    <div class="bg-slate-800/70 rounded-2xl p-8 shadow-lg">
+      <h3 class="text-2xl font-bold mb-4">Skills</h3>
+      <div class="flex flex-wrap gap-3 text-slate-200">
+        <div class="bg-slate-700 px-3 py-2 rounded">Python</div>
+        <div class="bg-slate-700 px-3 py-2 rounded">C Programming</div>
+        <div class="bg-slate-700 px-3 py-2 rounded">Flask</div>
+        <div class="bg-slate-700 px-3 py-2 rounded">HTML / CSS</div>
+        <div class="bg-slate-700 px-3 py-2 rounded">IoT Development</div>
+        <div class="bg-slate-700 px-3 py-2 rounded">Team Collaboration</div>
+      </div>
+      <button onclick="showSection('home')" class="mt-6 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded">← Back</button>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section max-w-4xl mx-auto px-6 py-10 relative z-10">
+    <div class="bg-slate-800/70 rounded-2xl p-8 shadow-lg">
+      <h3 class="text-2xl font-bold mb-4">Contact Me</h3>
+      <form class="grid sm:grid-cols-2 gap-4" onsubmit="sendMail(event)">
+        <input required id="name" class="bg-slate-900/60 border border-slate-700 rounded px-4 py-2 text-slate-200" placeholder="Your name" />
+        <input required id="email" type="email" class="bg-slate-900/60 border border-slate-700 rounded px-4 py-2 text-slate-200" placeholder="Your email" />
+        <textarea required id="message" class="sm:col-span-2 bg-slate-900/60 border border-slate-700 rounded px-4 py-2 text-slate-200" rows="4" placeholder="Your message"></textarea>
+        <button class="sm:col-span-2 rounded bg-indigo-600 px-4 py-2 font-medium">Send Message</button>
+      </form>
+      <button onclick="showSection('home')" class="mt-6 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded">← Back</button>
+    </div>
+  </section>
+
+  <footer class="max-w-5xl mx-auto px-6 py-8 text-center text-slate-500 relative z-10">
+    © <span id="year"></span> — Built with Tailwind CSS
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Typing animations
+    const phrases = [
+      "ECE graduate building practical web & embedded solutions",
+      "I build Flask web apps and embedded projects",
+      "I love turning ideas into real tech"
+    ];
+    const typedEl = document.getElementById('typed');
+    let i=0,j=0,dir=1,pause=0;
+    function type(){if(pause>0){pause--;setTimeout(type,120);return;}
+    const text=phrases[i];typedEl.textContent=text.slice(0,j);
+    if(dir===1){j++;if(j>text.length){dir=-1;pause=10;}}else{j--;if(j<0){dir=1;i=(i+1)%phrases.length;pause=6;}}
+    setTimeout(type,80);} type();
+
+    const aboutPhrases=[
+      "Passionate about developing creative solutions using C, Python & Web technologies.",
+      "ECE graduate focused on hands-on projects and practical learning.",
+      "Eager to collaborate and contribute to innovative engineering solutions.",
+      "Dedicated to building efficient systems and enhancing technical skills."
+    ];
+    const aboutEl=document.getElementById('about-me');
+    let aIndex=0,aChar=0,aDir=1,aPause=0;
+    function typeAbout(){if(aPause>0){aPause--;setTimeout(typeAbout,120);return;}
+    const text=aboutPhrases[aIndex];aboutEl.textContent=text.slice(0,aChar);
+    if(aDir===1){aChar++;if(aChar>text.length){aDir=-1;aPause=20;}}
+    else{aChar--;if(aChar<0){aDir=1;aIndex=(aIndex+1)%aboutPhrases.length;aPause=10;}}
+    setTimeout(typeAbout,80);} typeAbout();
+
+    const skills=["Python","HTML","CSS","C","Flask","SQL","IoT","LoRa","WebDev","AI","Innovation"];
+    const bg=document.getElementById('floating-skills');
+    for(let k=0;k<35;k++){const span=document.createElement('span');
+    span.textContent=skills[Math.floor(Math.random()*skills.length)];
+    span.className="float-word";span.style.left=Math.random()*100+"vw";
+    span.style.fontSize=(1.5+Math.random()*1.8)+"rem";
+    span.style.animationDuration=(8+Math.random()*6)+"s";bg.appendChild(span);}
+    document.getElementById("year").textContent=new Date().getFullYear();
+
+    function sendMail(e){e.preventDefault();
+      const name=document.getElementById('name').value;
+      const email=document.getElementById('email').value;
+      const message=document.getElementById('message').value;
+      const subject=encodeURIComponent("Portfolio Contact from "+name);
+      const body=encodeURIComponent(message+"\n\nFrom: "+name+" ("+email+")");
+      window.location.href=`mailto:vinokarthiga082003@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
